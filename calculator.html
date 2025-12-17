@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<title>ماشین‌حساب شیک</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* تم تیره و گرادیان پس‌زمینه */
+  body{
+    margin:0;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    color:#fff;
+  }
+  .calc{
+    background:#1e1e2f;
+    border-radius:20px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.5);
+    width:320px;
+  }
+  .display{
+    background:#0f0f1e;
+    color:#00ffcc;
+    font-size:2em;
+    padding:15px;
+    text-align:right;
+    border-radius:10px;
+    margin-bottom:15px;
+    min-height:50px;
+    overflow:hidden;
+    word-wrap:break-word;
+  }
+  .buttons{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+  }
+  button{
+    padding:20px;
+    font-size:1.3em;
+    border:none;
+    border-radius:10px;
+    background:#2c2c44;
+    color:#fff;
+    cursor:pointer;
+    transition:background .2s;
+  }
+  button:hover{
+    background:#3a3a55;
+  }
+  .op{background:#00ffcc;color:#1e1e2f;}
+  .eq{background:#ff007f;color:#fff;grid-column:span 2;}
+  .cl{background:#ff4444;}
+</style>
+</head>
+<body>
+
+<div class="calc">
+  <div class="display" id="disp">0</div>
+  <div class="buttons">
+    <button class="cl" onclick="clearDisp()">C</button>
+    <button class="op" onclick="add('/')">÷</button>
+    <button class="op" onclick="add('*')">×</button>
+    <button onclick="backspace()">⌫</button>
+
+    <button onclick="add('7')">7</button>
+    <button onclick="add('8')">8</button>
+    <button onclick="add('9')">9</button>
+    <button class="op" onclick="add('-')">−</button>
+
+    <button onclick="add('4')">4</button>
+    <button onclick="add('5')">5</button>
+    <button onclick="add('6')">6</button>
+    <button class="op" onclick="add('+')">+</button>
+
+    <button onclick="add('1')">1</button>
+    <button onclick="add('2')">2</button>
+    <button onclick="add('3')">3</button>
+    <button onclick="add('.')">.</button>
+
+    <button onclick="add('0')">0</button>
+    <button onclick="add('00')">00</button>
+    <button class="eq" onclick="equal()">=</button>
+  </div>
+</div>
+
+<script>
+  const d=document.getElementById('disp');
+  function add(v){d.innerText==='0'?d.innerText=v:d.innerText+=v;}
+  function clearDisp(){d.innerText='0';}
+  function backspace(){
+    let t=d.innerText.slice(0,-1);
+    d.innerText=t===''?'0':t;
+  }
+  function equal(){
+    try{
+      d.innerText=eval(d.innerText.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-'));
+    }catch{e='خطا';}
+  }
+</script>
+
+</body>
+</html>
